@@ -5,3 +5,4 @@ numpy
 pandas
 imblearn
 streamlit-lottie
+imbalanced-learn==0.12.3
