@@ -1,4 +1,5 @@
 streamlit
+supabase
 scikit-learn==1.5.1
 joblib==1.4.2
 numpy
