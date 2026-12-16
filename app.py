@@ -132,17 +132,4 @@ if st.button("Predict"):
                 use_container_width=True
             )
 
-# Prediction history section
-st.divider()
-st.subheader("Prediction History")
 
-if st.button("View Prediction History"):
-    try:
-        history = get_prediction_history()
-        if history:
-            st.dataframe(pd.DataFrame(history), use_container_width=True)
-        else:
-            st.info("There are no saved prediction records yet.")
-    except Exception as e:
-        st.error("Could not retrieve prediction history. Check your database settings.")
-        st.exception(e)
