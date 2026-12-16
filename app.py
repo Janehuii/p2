@@ -3,6 +3,10 @@ import streamlit as st
 import pandas as pd
 import joblib
 import requests
+from database import get_connection, create_table
+
+# Initialize database
+create_table()
 
 # Load saved pipeline
 model = joblib.load('rfmodel.pkl')
@@ -129,3 +133,18 @@ if st.button("Predict"):
                 "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmg0b2twZXQzend6MDNzODI4dnUycGN1dGpwNXZ4NjY4dWl3MXg1cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/LpiVeIRgrqVsZJpM5H/giphy.gif",
                 use_container_width=True
             )
+
+# Prediction history section
+st.divider()
+st.subheader("Prediction History")
+
+if st.button("View Prediction History"):
+    try:
+        history = get_prediction_history()
+        if history:
+            st.dataframe(pd.DataFrame(history), use_container_width=True)
+        else:
+            st.info("There are no saved prediction records yet.")
+    except Exception as e:
+        st.error("Could not retrieve prediction history. Check your database settings.")
+        st.exception(e)
