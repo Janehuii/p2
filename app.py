@@ -138,7 +138,7 @@ if st.button("Predict"):
             "smoking_status": int(smoking_encoded),
             "predicted_stroke": int(prediction)
         }
-     
+     save_prediction(database_record)
 
         if prediction == 1:
             st.markdown(
