@@ -119,8 +119,7 @@ input_data = pd.DataFrame({
     "smoking_status": [smoking_encoded],
 })
 
-rediction,
-        }# Prediction
+# Prediction
 if st.button("Predict"):
     try:
         prediction = int(model.predict(input_data)[0])
