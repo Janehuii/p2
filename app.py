@@ -136,7 +136,7 @@ if st.button("Predict"):
             "avg_glucose_level": float(avg_glucose_level),
             "bmi": float(bmi),
             "smoking_status": int(smoking_encoded),
-            "predicted_stroke": p
+            "predicted_stroke": int(prediction)
         }
         save_prediction(database_record)
         st.success("Prediction saved to the database.")
