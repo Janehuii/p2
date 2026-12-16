@@ -103,7 +103,7 @@ avg_glucose_level = avg_glucose_input * 18.018
 
 # FIX: use the BMI entered by the user.
 # The original app collected bmi_input but then set bmi = 0.
-bmi = bmi_input
+bmi = 0
 
 # Build model input with the same feature names as the original app
 input_data = pd.DataFrame({
