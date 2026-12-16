@@ -5,8 +5,6 @@ import joblib
 import requests
 from database import get_connection, create_table
 
-# Initialize database
-create_table()
 
 # Load saved pipeline
 model = joblib.load('rfmodel.pkl')
