@@ -3,7 +3,7 @@ import streamlit as st
 import pandas as pd
 import joblib
 import requests
-from database import get_connection, create_table
+from database import save_prediction, get_prediction_history
 
 
 # Load saved pipeline
