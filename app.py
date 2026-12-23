@@ -319,7 +319,7 @@ smoking_encoded = smoking_mapping[smoking_status]
 # using glucose values in mg/dL.
 avg_glucose_level = avg_glucose_input * 18.018
 
-bmi = bmi_input
+bmi =0
 
 
 # ==========================================
@@ -381,11 +381,6 @@ if predict_button:
                 save_prediction(database_record)
                 st.success("Prediction saved successfully.")
 
-            except Exception as db_error:
-                st.warning(
-                    "Prediction completed, but saving to the database failed."
-                )
-                st.caption(str(db_error))
 
             st.markdown("<br>", unsafe_allow_html=True)
 
