@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 import joblib
-
+import streamlit.components.v1 as components
 from database import save_prediction, get_prediction_history
 
 # Load saved pipeline
@@ -15,7 +15,6 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-import streamlit.components.v1 as components
 
 components.html(
     """
