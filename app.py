@@ -11,7 +11,7 @@ from database import save_prediction
 # ==========================================
 
 st.set_page_config(
-    page_title="StrokeGuard AI",
+    page_title="StrokeGuardian",
     page_icon="🧠",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -174,10 +174,10 @@ st.markdown("""
 
 st.markdown("""
 <div class="hero">
-    <div class="hero-label">AI-POWERED HEALTHCARE</div>
-    <div class="hero-title">StrokeGuard AI 🧠</div>
+    <div class="hero-label">HEALTHCARE APP</div>
+    <div class="hero-title">StrokeGuardian 🧠</div>
     <div class="hero-subtitle">
-        Intelligent Stroke Risk Prediction System<br>
+        Stroke Risk Prediction System<br>
         Understand your health indicators through machine learning.
     </div>
 </div>
@@ -384,7 +384,7 @@ if predict_button:
         # Save to Supabase
         try:
             save_prediction(database_record)
-            st.success("Prediction saved successfully!")
+            
 
         except Exception as db_error:
             st.warning("Prediction completed, but database saving failed.")
@@ -439,8 +439,8 @@ if predict_button:
 
 st.markdown("""
 <div class="footer">
-    StrokeGuard AI · Machine Learning Healthcare Project<br>
-    Designed for educational and research purposes.
+    StrokeGuardian · Machine Learning Healthcare Project<br>
+    Designed for educational and research purposes. @Qian Hui 2025
 </div>
 """, unsafe_allow_html=True)
 
