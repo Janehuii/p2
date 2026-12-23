@@ -410,7 +410,7 @@ if predict_button:
 col1, col2, col3 = st.columns([1, 2, 1])
 
 with col2:
-            st.image(
+    st.image(
                 "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnZ0Z2F1OHNueWozZHh3YW9vbTNiZTdjY2txeGhwZWMwaDBweHh1MSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/Mjk31gLRH3uQnKCsGX/giphy.gif",
                 width=120
             )
@@ -431,10 +431,10 @@ with col2:
 col1, col2, col3 = st.columns([1, 2, 1])
 
 with col2:
-            st.image(
-                "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmg0b2twZXQzend6MDNzODI4dnUycGN1dGpwNXZ4NjY4dWl3MXg1cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/LpiVeIRgrqVsZJpM5H/giphy.gif",
-                width=120
-            )
+    st.image(
+        "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmg0b2twZXQzend6MDNzODI4dnUycGN1dGpwNXZ4NjY4dWl3MXg1cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/LpiVeIRgrqVsZJpM5H/giphy.gif",
+        width=80
+    )
 
     except Exception as e:
         st.error("Prediction failed. Please check the error below.")
