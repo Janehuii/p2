@@ -17,7 +17,12 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-
+st.markdown("""
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2026/02/11/audio_138e1f3895.mp3?filename=prettyjohn1-corporate-background-music_33sec-483404.mp3"
+    type="audio/mpeg">
+</audio>
+""", unsafe_allow_html=True)
 # ==========================================
 # 2. LOAD MODEL
 # ==========================================
