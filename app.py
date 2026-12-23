@@ -412,9 +412,7 @@ if predict_button:
                     The model has classified this assessment
                     as higher risk. Please seek medical advice.
                 </div>
-                <div class="result-description">
-                    Predicted probability: {probability:.2f}%
-                </div>
+                
             </div>
 
             <audio autoplay>
@@ -447,9 +445,7 @@ if predict_button:
                     The model has classified this assessment
                     as lower risk. Continue maintaining healthy habits.
                 </div>
-                <div class="result-description">
-                    Predicted probability: {probability:.2f}%
-                </div>
+                
             </div>
             """, unsafe_allow_html=True)
 
