@@ -348,6 +348,7 @@ predict_button = st.button(
 # 8. PREDICTION AND RESULT
 # ==========================================
 
+
 if predict_button:
 
     input_data = pd.DataFrame([{
@@ -365,8 +366,13 @@ if predict_button:
 
     try:
 
+        # Make prediction
         prediction = int(model.predict(input_data)[0])
 
+        # Calculate prediction probability
+        probability = model.predict_proba(input_data)[0][1] * 100
+
+        # Prepare database record
         database_record = {
             "gender": gender_encoded,
             "age": age,
@@ -384,66 +390,81 @@ if predict_button:
         # Save to Supabase
         try:
             save_prediction(database_record)
-            
 
         except Exception as db_error:
-            st.warning("Prediction completed, but database saving failed.")
+            st.warning(
+                "Prediction completed, but database saving failed."
+            )
             st.exception(db_error)
 
-if prediction == 1:
+        # =================================
+        # HIGH-RISK PREDICTION
+        # =================================
 
-    st.markdown("""
-    <div class="result-card high-risk">
-        <div class="result-title">
-            🔴 Higher-Risk Prediction
-        </div>
-        <div class="result-description">
-            The model has classified this assessment
-            as higher risk. Please seek medical advice.
-        </div>
-    </div>
+        if prediction == 1:
 
-    <audio autoplay>
-        <source src="https://cdn.pixabay.com/download/audio/2025/05/23/audio_67ba0ac874.mp3?filename=alerte-346112.mp3"
-        type="audio/mpeg">
-    </audio>
-    """, unsafe_allow_html=True)
+            st.markdown(f"""
+            <div class="result-card high-risk">
+                <div class="result-title">
+                    🔴 Higher-Risk Prediction
+                </div>
+                <div class="result-description">
+                    The model has classified this assessment
+                    as higher risk. Please seek medical advice.
+                </div>
+                <div class="result-description">
+                    Predicted probability: {probability:.2f}%
+                </div>
+            </div>
 
-    # Centered high-risk GIF
-    col1, col2, col3 = st.columns([1, 2, 1])
+            <audio autoplay>
+                <source src="https://cdn.pixabay.com/download/audio/2025/05/23/audio_67ba0ac874.mp3?filename=alerte-346112.mp3"
+                type="audio/mpeg">
+            </audio>
+            """, unsafe_allow_html=True)
 
-    with col2:
-        st.image(
-            "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnZ0Z2F1OHNueWozZHh3YW9vbTNiZTdjY2txeGhwZWMwaDBweHh1MSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/Mjk31gLRH3uQnKCsGX/giphy.gif",
-            width=120
-        )
+            # Center high-risk GIF
+            col1, col2, col3 = st.columns([1, 2, 1])
 
-else:
+            with col2:
+                st.image(
+                    "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnZ0Z2F1OHNueWozZHh3YW9vbTNiZTdjY2txeGhwZWMwaDBweHh1MSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/Mjk31gLRH3uQnKCsGX/giphy.gif",
+                    width=120
+                )
 
-    st.markdown("""
-    <div class="result-card low-risk">
-        <div class="result-title">
-            🟢 Lower-Risk Prediction
-        </div>
-        <div class="result-description">
-            The model has classified this assessment
-            as lower risk. Continue maintaining healthy habits.
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+        # =================================
+        # LOW-RISK PREDICTION
+        # =================================
 
-    # Centered low-risk GIF
-    col1, col2, col3 = st.columns([1, 2, 1])
+        else:
 
-    with col2:
-        st.image(
-            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmg0b2twZXQzend6MDNzODI4dnUycGN1dGpwNXZ4NjY4dWl3MXg1cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/LpiVeIRgrqVsZJpM5H/giphy.gif",
-            width=80
-        )
+            st.markdown(f"""
+            <div class="result-card low-risk">
+                <div class="result-title">
+                    🟢 Lower-Risk Prediction
+                </div>
+                <div class="result-description">
+                    The model has classified this assessment
+                    as lower risk. Continue maintaining healthy habits.
+                </div>
+                <div class="result-description">
+                    Predicted probability: {probability:.2f}%
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+            # Center low-risk GIF
+            col1, col2, col3 = st.columns([1, 2, 1])
+
+            with col2:
+                st.image(
+                    "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmg0b2twZXQzend6MDNzODI4dnUycGN1dGpwNXZ4NjY4dWl3MXg1cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/LpiVeIRgrqVsZJpM5H/giphy.gif",
+                    width=80
+                )
 
     except Exception as e:
-        st.error("Prediction failed. Please check the error below.")
-        st.exception(e)
+
+        st.error(f"An error occurred during prediction: {e}")
 
 
 # ==========================================
