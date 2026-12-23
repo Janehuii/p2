@@ -382,7 +382,6 @@ if predict_button:
                 st.success("Prediction saved successfully.")
 
 
-            st.markdown("<br>", unsafe_allow_html=True)
 
             if prediction == 1:
 
