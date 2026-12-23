@@ -3,12 +3,12 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-from database import save_prediction, get_prediction_history
+from database import save_prediction
 
 
-# =====================================================
+# ==========================================
 # 1. PAGE CONFIGURATION
-# =====================================================
+# ==========================================
 
 st.set_page_config(
     page_title="StrokeGuard AI",
@@ -18,9 +18,9 @@ st.set_page_config(
 )
 
 
-# =====================================================
+# ==========================================
 # 2. LOAD MODEL
-# =====================================================
+# ==========================================
 
 @st.cache_resource
 def load_model():
@@ -30,618 +30,434 @@ def load_model():
 model = load_model()
 
 
-# =====================================================
+# ==========================================
 # 3. CUSTOM CSS
-# =====================================================
+# ==========================================
 
 st.markdown("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
-
-html, body, [class*="css"] {
+.stApp {
+    background: linear-gradient(135deg, #eef5fb 0%, #f8fbff 50%, #e8f5f4 100%);
     font-family: 'DM Sans', sans-serif;
 }
 
-.stApp {
-    background: linear-gradient(135deg, #F0F7FC, #EAF2F8);
-}
-
 .block-container {
-    max-width: 1150px;
+    max-width: 1050px;
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
 
-/* Header */
+#MainMenu, footer {
+    visibility: hidden;
+}
 
 .hero {
-    background: linear-gradient(120deg, #142D4E, #234F70);
-    padding: 35px;
-    border-radius: 20px;
-    margin-bottom: 25px;
-    box-shadow: 0 8px 25px rgba(20,45,78,0.13);
+    background: linear-gradient(120deg, #102b4e, #176b78);
+    padding: 42px 35px;
+    border-radius: 22px;
+    color: white;
+    margin-bottom: 28px;
+    box-shadow: 0 12px 35px rgba(16,43,78,0.16);
 }
 
 .hero-label {
-    color: #5EEAD4;
-    font-size: 13px;
+    color: #80e3d4;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
+    margin-bottom: 12px;
 }
 
 .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    margin: 0;
     color: white;
-    font-size: 38px;
-    font-weight: 800;
-    margin-top: 8px;
 }
 
 .hero-subtitle {
-    color: #D6E6F2;
+    color: #d8e9f2;
     font-size: 15px;
-    margin-top: 8px;
+    margin-top: 12px;
+    line-height: 1.7;
 }
 
-/* Headings */
-
-h1, h2, h3 {
-    color: #142D4E !important;
-    font-weight: 800 !important;
+.section-title {
+    color: #173653;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 5px;
 }
 
-/* Cards */
-
-div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: white;
-    border: 1px solid #E2EAF1;
-    border-radius: 16px;
-    box-shadow: 0 4px 15px rgba(20,45,78,0.04);
+.section-subtitle {
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 20px;
 }
-
-/* Inputs */
-
-label {
-    color: #334155 !important;
-    font-weight: 600 !important;
-}
-
-/* Buttons */
 
 .stButton > button {
-    width: 100%;
-    background: linear-gradient(135deg, #0D9488, #14B8A6);
+    background: linear-gradient(100deg, #087e83, #13a89a);
     color: white;
     border: none;
     border-radius: 12px;
-    padding: 13px;
+    height: 52px;
     font-weight: 700;
     font-size: 16px;
+    width: 100%;
+    transition: 0.2s ease;
 }
 
 .stButton > button:hover {
-    background: #0F766E;
+    background: linear-gradient(100deg, #06666c, #0d9187);
     color: white;
-    border: none;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(8,126,131,0.2);
 }
 
-/* Tabs */
-
-.stTabs [data-baseweb="tab"] {
-    background: white;
-    border-radius: 10px;
-    padding: 12px 20px;
-    font-weight: 600;
+.result-card {
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 22px;
+    text-align: center;
 }
 
-/* Footer */
+.high-risk {
+    background: #fff0ef;
+    border: 1px solid #ffc7c2;
+    color: #a83232;
+}
+
+.low-risk {
+    background: #eaf8f3;
+    border: 1px solid #b6e6d2;
+    color: #16734d;
+}
+
+.result-title {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.result-description {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.disclaimer {
+    background: #fff8e8;
+    border-left: 4px solid #e9ae42;
+    padding: 15px 18px;
+    border-radius: 8px;
+    color: #745c2d;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 25px;
+}
 
 .footer {
     text-align: center;
-    padding: 25px;
-    margin-top: 40px;
-    border-top: 1px solid #DCE7EF;
-    color: #64748B;
+    color: #8191a3;
     font-size: 12px;
+    padding-top: 35px;
 }
-
-/* Hide default branding */
-
-#MainMenu {
-    visibility: hidden;
-}
-
-footer {
-    visibility: hidden;
-}
-
 </style>
 """, unsafe_allow_html=True)
 
 
-# =====================================================
-# 4. HEADER
-# =====================================================
+# ==========================================
+# 4. HERO HEADER
+# ==========================================
 
 st.markdown("""
 <div class="hero">
-    <div class="hero-label">
-        AI-POWERED HEALTHCARE
-    </div>
-
-    <div class="hero-title">
-        🧠 StrokeGuard AI
-    </div>
-
+    <div class="hero-label">AI-POWERED HEALTHCARE</div>
+    <div class="hero-title">StrokeGuard AI 🧠</div>
     <div class="hero-subtitle">
-        Intelligent Stroke Risk Prediction System
-    </div>
-
-    <div style="color:#CBD5E1;font-size:13px;margin-top:18px;">
-        Machine Learning • Health Assessment • Data Analytics
+        Intelligent Stroke Risk Prediction System<br>
+        Understand your health indicators through machine learning.
     </div>
 </div>
 """, unsafe_allow_html=True)
 
 
-# =====================================================
-# 5. NAVIGATION
-# =====================================================
+# ==========================================
+# 5. PATIENT INFORMATION
+# ==========================================
 
-tab1, tab2, tab3 = st.tabs([
-    "🧠 Risk Prediction",
-    "📊 Analytics Dashboard",
-    "📋 Prediction History"
-])
+st.markdown("""
+<div class="section-title">Patient Assessment</div>
+<div class="section-subtitle">
+Enter your information below to perform a stroke risk prediction.
+</div>
+""", unsafe_allow_html=True)
 
 
-# =====================================================
-# 6. PREDICTION PAGE
-# =====================================================
+with st.container(border=True):
 
-with tab1:
+    st.markdown("### 👤 Personal Information")
 
-    st.subheader("Patient Assessment")
+    col1, col2 = st.columns(2)
 
-    st.caption(
-        "Enter patient information for machine-learning-based "
-        "stroke risk assessment."
-    )
-
-    # PERSONAL INFORMATION
-
-    with st.container(border=True):
-
-        st.markdown("### 👤 Personal Information")
-
-        col1, col2 = st.columns(2)
-
-        with col1:
-
-            gender = st.selectbox(
-                "Gender",
-                ["Male", "Female", "Other"]
-            )
-
-            age = st.number_input(
-                "Age",
-                min_value=0,
-                max_value=120,
-                value=28
-            )
-
-            ever_married = st.selectbox(
-                "Ever Married",
-                ["Yes", "No"]
-            )
-
-        with col2:
-
-            work_type = st.selectbox(
-                "Work Type",
-                [
-                    "Private",
-                    "Self-employed",
-                    "Govt_job",
-                    "Children",
-                    "Never_worked"
-                ]
-            )
-
-            residence_type = st.selectbox(
-                "Residence Type",
-                ["Urban", "Rural"]
-            )
-
-    st.write("")
-
-    # HEALTH INFORMATION
-
-    with st.container(border=True):
-
-        st.markdown("### ❤️ Health Information")
-
-        col3, col4 = st.columns(2)
-
-        with col3:
-
-            bmi_input = st.number_input(
-                "Body Mass Index (BMI)",
-                min_value=0.0,
-                max_value=100.0,
-                value=25.0,
-                step=0.1
-            )
-
-            avg_glucose_input = st.number_input(
-                "Average Glucose Level (mmol/L)",
-                min_value=0.0,
-                value=5.5,
-                step=0.1
-            )
-
-        with col4:
-
-            hypertension_choice = st.selectbox(
-                "Hypertension",
-                ["No", "Yes"]
-            )
-
-            heart_disease_choice = st.selectbox(
-                "Heart Disease",
-                ["No", "Yes"]
-            )
-
-            smoking_status = st.selectbox(
-                "Smoking Status",
-                [
-                    "Never smoked",
-                    "Formerly smoked",
-                    "Smokes",
-                    "Unknown"
-                ]
-            )
-
-    st.write("")
-
-    # ENCODING
-
-    gender_map = {
-        "Other": 0,
-        "Male": 1,
-        "Female": 2
-    }
-
-    ever_married_map = {
-        "No": 0,
-        "Yes": 1
-    }
-
-    work_type_map = {
-        "Govt_job": 0,
-        "Never_worked": 1,
-        "Private": 2,
-        "Self-employed": 3,
-        "Children": 4
-    }
-
-    residence_map = {
-        "Rural": 0,
-        "Urban": 1
-    }
-
-    smoking_status_map = {
-        "Unknown": 0,
-        "Formerly smoked": 1,
-        "Never smoked": 2,
-        "Smokes": 3
-    }
-
-    gender_encoded = gender_map[gender]
-    ever_married_encoded = ever_married_map[ever_married]
-    work_type_encoded = work_type_map[work_type]
-    residence_encoded = residence_map[residence_type]
-    smoking_encoded = smoking_status_map[smoking_status]
-
-    hypertension = 1 if hypertension_choice == "Yes" else 0
-    heart_disease = 1 if heart_disease_choice == "Yes" else 0
-
-    bmi = bmi_input
-
-    # Confirm this conversion matches model training units
-    avg_glucose_level = avg_glucose_input * 18.018
-
-    input_data = pd.DataFrame({
-        "gender": [gender_encoded],
-        "age": [age],
-        "hypertension": [hypertension],
-        "heart_disease": [heart_disease],
-        "ever_married": [ever_married_encoded],
-        "work_type": [work_type_encoded],
-        "Residence_type": [residence_encoded],
-        "avg_glucose_level": [avg_glucose_level],
-        "bmi": [bmi],
-        "smoking_status": [smoking_encoded]
-    })
-
-    # PREDICTION BUTTON
-
-    left, center, right = st.columns([1, 2, 1])
-
-    with center:
-        predict_button = st.button(
-            "🔍 Assess Stroke Risk",
-            use_container_width=True
+    with col1:
+        gender = st.selectbox(
+            "Gender",
+            ["Male", "Female"]
         )
 
-    if predict_button:
+        age = st.number_input(
+            "Age",
+            min_value=1,
+            max_value=120,
+            value=30
+        )
 
-        if bmi_input <= 0 or avg_glucose_input <= 0:
-            st.error("Please enter valid BMI and glucose values.")
+        ever_married = st.selectbox(
+            "Marital Status",
+            ["Yes", "No"]
+        )
 
-        else:
+    with col2:
+        work_type = st.selectbox(
+            "Work Type",
+            [
+                "Private",
+                "Self-employed",
+                "Govt_job",
+                "children",
+                "Never_worked"
+            ]
+        )
+
+        residence_type = st.selectbox(
+            "Residence Type",
+            ["Urban", "Rural"]
+        )
+
+    st.divider()
+
+    st.markdown("### ❤️ Health Information")
+
+    col3, col4 = st.columns(2)
+
+    with col3:
+        bmi_input = st.number_input(
+            "BMI",
+            min_value=10.0,
+            max_value=80.0,
+            value=25.0,
+            step=0.1
+        )
+
+        avg_glucose_input = st.number_input(
+            "Average Glucose Level (mmol/L)",
+            min_value=0.1,
+            max_value=40.0,
+            value=5.5,
+            step=0.1
+        )
+
+        hypertension = st.selectbox(
+            "Hypertension",
+            ["No", "Yes"]
+        )
+
+    with col4:
+        heart_disease = st.selectbox(
+            "Heart Disease",
+            ["No", "Yes"]
+        )
+
+        smoking_status = st.selectbox(
+            "Smoking Status",
+            [
+                "never smoked",
+                "formerly smoked",
+                "smokes",
+                "Unknown"
+            ]
+        )
+
+
+# ==========================================
+# 6. ENCODE INPUT DATA
+# ==========================================
+
+gender_encoded = 1 if gender == "Male" else 0
+
+ever_married_encoded = 1 if ever_married == "Yes" else 0
+
+work_type_mapping = {
+    "Private": 2,
+    "Self-employed": 3,
+    "Govt_job": 0,
+    "children": 4,
+    "Never_worked": 1
+}
+
+residence_encoded = 1 if residence_type == "Urban" else 0
+
+hypertension_encoded = 1 if hypertension == "Yes" else 0
+
+heart_disease_encoded = 1 if heart_disease == "Yes" else 0
+
+smoking_mapping = {
+    "never smoked": 2,
+    "formerly smoked": 1,
+    "smokes": 3,
+    "Unknown": 0
+}
+
+work_type_encoded = work_type_mapping[work_type]
+
+smoking_encoded = smoking_mapping[smoking_status]
+
+# Convert mmol/L to mg/dL if the model was trained
+# using glucose values in mg/dL.
+avg_glucose_level = avg_glucose_input * 18.018
+
+bmi = bmi_input
+
+
+# ==========================================
+# 7. PREDICTION BUTTON
+# ==========================================
+
+st.markdown("<br>", unsafe_allow_html=True)
+
+predict_button = st.button(
+    "🧠 Predict Stroke Risk",
+    use_container_width=True
+)
+
+
+# ==========================================
+# 8. PREDICTION AND RESULT
+# ==========================================
+
+if predict_button:
+
+    if bmi <= 0 or avg_glucose_input <= 0:
+        st.error("Please enter valid health information.")
+
+    else:
+
+        input_data = pd.DataFrame([{
+            "gender": gender_encoded,
+            "age": age,
+            "hypertension": hypertension_encoded,
+            "heart_disease": heart_disease_encoded,
+            "ever_married": ever_married_encoded,
+            "work_type": work_type_encoded,
+            "Residence_type": residence_encoded,
+            "avg_glucose_level": avg_glucose_level,
+            "bmi": bmi,
+            "smoking_status": smoking_encoded
+        }])
+
+        try:
+
+            prediction = model.predict(input_data)[0]
+
+            # Save prediction to Supabase
+            database_record = {
+                "gender": gender_encoded,
+                "age": age,
+                "hypertension": hypertension_encoded,
+                "heart_disease": heart_disease_encoded,
+                "ever_married": ever_married_encoded,
+                "work_type": work_type_encoded,
+                "Residence_type": residence_encoded,
+                "avg_glucose_level": avg_glucose_level,
+                "bmi": bmi,
+                "smoking_status": smoking_encoded,
+                "predicted_stroke": int(prediction)
+            }
 
             try:
-
-                with st.spinner("Analyzing patient information..."):
-
-                    prediction = int(model.predict(input_data)[0])
-
-                    database_record = {
-                        "gender": int(gender_encoded),
-                        "age": float(age),
-                        "hypertension": int(hypertension),
-                        "heart_disease": int(heart_disease),
-                        "ever_married": int(ever_married_encoded),
-                        "work_type": int(work_type_encoded),
-                        "residence_type": int(residence_encoded),
-                        "avg_glucose_level": float(avg_glucose_level),
-                        "bmi": float(bmi),
-                        "smoking_status": int(smoking_encoded),
-                        "predicted_stroke": int(prediction)
-                    }
-
-                    save_prediction(database_record)
-
-                st.divider()
-                st.subheader("Assessment Result")
-
-                if prediction == 1:
-
-                    st.markdown("""
-                    <div style="
-                        background:#FFF1F2;
-                        border:1px solid #FECDD3;
-                        border-radius:18px;
-                        padding:25px;
-                        text-align:center;
-                    ">
-                        <div style="font-size:45px;">⚠️</div>
-                        <h2 style="color:#BE123C !important;">
-                            Higher Predicted Risk
-                        </h2>
-                        <p style="color:#881337;">
-                            The model classified this assessment
-                            as stroke-positive.
-                        </p>
-                    </div>
-                    """, unsafe_allow_html=True)
-
-                    st.image(
-                        "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnZ0Z2F1OHNueWozZHh3YW9vbTNiZTdjY2txeGhwZWMwaDBweHh1MSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/Mjk31gLRH3uQnKCsGX/giphy.gif",
-                        width=180
-                    )
-
-                    st.warning(
-                        "Seek assessment from a qualified healthcare "
-                        "professional. This is not a medical diagnosis."
-                    )
-
-                else:
-
-                    st.markdown("""
-                    <div style="
-                        background:#ECFDF5;
-                        border:1px solid #A7F3D0;
-                        border-radius:18px;
-                        padding:25px;
-                        text-align:center;
-                    ">
-                        <div style="font-size:45px;">✓</div>
-                        <h2 style="color:#047857 !important;">
-                            Lower Predicted Risk
-                        </h2>
-                        <p style="color:#065F46;">
-                            The model classified this assessment
-                            as stroke-negative.
-                        </p>
-                    </div>
-                    """, unsafe_allow_html=True)
-
-                    st.image(
-                        "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmg0b2twZXQzend6MDNzODI4dnUycGN1dGpwNXZ4NjY4dWl3MXg1cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/LpiVeIRgrqVsZJpM5H/giphy.gif",
-                        width=180
-                    )
-
-                    st.info(
-                        "Continue healthy lifestyle habits and "
-                        "routine health assessments."
-                    )
-
+                save_prediction(database_record)
                 st.success("Prediction saved successfully.")
 
-            except Exception as e:
+            except Exception as db_error:
+                st.warning(
+                    "Prediction completed, but saving to the database failed."
+                )
+                st.caption(str(db_error))
 
-                st.error("Prediction or database saving failed.")
-                st.exception(e)
+            st.markdown("<br>", unsafe_allow_html=True)
 
+            if prediction == 1:
 
-# =====================================================
-# 7. ANALYTICS DASHBOARD
-# =====================================================
+                st.markdown("""
+                <div class="result-card high-risk">
+                    <div class="result-title">
+                        ⚠️ Higher-Risk Prediction
+                    </div>
+                    <div class="result-description">
+                        The machine learning model has classified this
+                        assessment as a higher stroke-risk prediction.
+                        Please seek medical advice for a proper assessment.
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
 
-with tab2:
+                st.image(
+                    "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnZ0Z2F1OHNueWozZHh3YW9vbTNiZTdjY2txeGhwZWMwaDBweHh1MSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/Mjk31gLRH3uQnKCsGX/giphy.gif",
+                    use_container_width=True
+                )
 
-    st.subheader("📊 Analytics Dashboard")
+            else:
 
-    st.caption(
-        "Overview of prediction records stored in Supabase."
-    )
+                st.markdown("""
+                <div class="result-card low-risk">
+                    <div class="result-title">
+                        ✅ Lower-Risk Prediction
+                    </div>
+                    <div class="result-description">
+                        The machine learning model has classified this
+                        assessment as a lower stroke-risk prediction.
+                        Continue maintaining healthy lifestyle habits.
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
 
-    try:
+                st.image(
+                    "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmg0b2twZXQzend6MDNzODI4dnUycGN1dGpwNXZ4NjY4dWl3MXg1cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/LpiVeIRgrqVsZJpM5H/giphy.gif",
+                    use_container_width=True
+                )
 
-        history = get_prediction_history()
-
-        if history is None:
-            df = pd.DataFrame()
-        elif isinstance(history, pd.DataFrame):
-            df = history.copy()
-        else:
-            df = pd.DataFrame(history)
-
-        if df.empty:
-
-            st.info("No prediction records available yet.")
-
-        elif "predicted_stroke" not in df.columns:
-
-            st.warning("Prediction column not found in database.")
-
-        else:
-
-            labels = pd.to_numeric(
-                df["predicted_stroke"],
-                errors="coerce"
-            )
-
-            total = len(df)
-            high = int((labels == 1).sum())
-            low = int((labels == 0).sum())
-
-            col1, col2, col3 = st.columns(3)
-
-            col1.metric("Total Predictions", total)
-            col2.metric("Higher Predicted Risk", high)
-            col3.metric("Lower Predicted Risk", low)
-
-            st.divider()
-
-            st.markdown("### Prediction Distribution")
-
-            chart_df = pd.DataFrame({
-                "Category": [
-                    "Higher Predicted Risk",
-                    "Lower Predicted Risk"
-                ],
-                "Count": [high, low]
-            })
-
-            st.bar_chart(
-                chart_df.set_index("Category")
-            )
-
-            if "age" in df.columns:
-
-                st.markdown("### Age Distribution")
-
-                ages = pd.to_numeric(
-                    df["age"],
-                    errors="coerce"
-                ).dropna()
-
-                if not ages.empty:
-                    st.bar_chart(
-                        ages.value_counts(
-                            bins=10
-                        ).sort_index()
-                    )
-
-    except Exception as e:
-
-        st.error("Unable to load dashboard.")
-        st.exception(e)
+        except Exception as e:
+            st.error("An error occurred during prediction.")
+            st.exception(e)
 
 
-# =====================================================
-# 8. PREDICTION HISTORY
-# =====================================================
+# ==========================================
+# 9. MEDICAL DISCLAIMER
+# ==========================================
 
-with tab3:
-
-    st.subheader("📋 Prediction History")
-
-    st.caption(
-        "View and download previous prediction records."
-    )
-
-    try:
-
-        history = get_prediction_history()
-
-        if history is None:
-            history_df = pd.DataFrame()
-        elif isinstance(history, pd.DataFrame):
-            history_df = history.copy()
-        else:
-            history_df = pd.DataFrame(history)
-
-        if history_df.empty:
-
-            st.info("No prediction history found.")
-
-        else:
-
-            st.success(
-                f"{len(history_df)} records retrieved."
-            )
-
-            st.dataframe(
-                history_df,
-                use_container_width=True,
-                hide_index=True
-            )
-
-            csv = history_df.to_csv(
-                index=False
-            ).encode("utf-8")
-
-            st.download_button(
-                "⬇️ Download Prediction History",
-                data=csv,
-                file_name="stroke_prediction_history.csv",
-                mime="text/csv"
-            )
-
-    except Exception as e:
-
-        st.error("Unable to retrieve prediction history.")
-        st.exception(e)
+st.markdown("""
+<div class="disclaimer">
+    <b>Medical Disclaimer</b><br>
+    This application is developed for educational and research purposes.
+    Predictions are generated by a machine learning model and should not
+    be considered a medical diagnosis. A lower-risk prediction does not
+    guarantee that a person will not experience a stroke. Please consult
+    a qualified healthcare professional for medical advice.
+</div>
+""", unsafe_allow_html=True)
 
 
-# =====================================================
-# 9. FOOTER
-# =====================================================
+# ==========================================
+# 10. FOOTER
+# ==========================================
 
 st.markdown("""
 <div class="footer">
-
-    <div style="
-        color:#142D4E;
-        font-size:17px;
-        font-weight:800;
-    ">
-        🧠 StrokeGuard AI
-    </div>
-
-    <div style="margin-top:8px;">
-        Machine Learning-Based Stroke Risk Assessment
-    </div>
-
-    <div style="margin-top:10px;color:#94A3B8;">
-        For educational and preliminary assessment purposes only.
-        Not a substitute for professional medical diagnosis.
-    </div>
-
+    StrokeGuard AI · Machine Learning Healthcare Project<br>
+    Designed for educational and research purposes.
 </div>
 """, unsafe_allow_html=True)
 
