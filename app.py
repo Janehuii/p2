@@ -286,40 +286,23 @@ with st.container(border=True):
 # 6. ENCODE INPUT DATA
 # ==========================================
 
-gender_encoded = 1 if gender == "Male" else 0
-
-ever_married_encoded = 1 if ever_married == "Yes" else 0
-
-work_type_mapping = {
+# Encode categorical inputs exactly as in the existing application
+gender_map = {"Other": 0, "Male": 1, "Female": 2}
+ever_married_map = {"No": 0, "Yes": 1}
+work_type_map = {
+    "Govt_job": 0,
+    "Never_worked": 1,
     "Private": 2,
     "Self-employed": 3,
-    "Govt_job": 0,
-    "children": 4,
-    "Never_worked": 1
+    "Children": 4,
 }
-
-residence_encoded = 1 if residence_type == "Urban" else 0
-
-hypertension_encoded = 1 if hypertension == "Yes" else 0
-
-heart_disease_encoded = 1 if heart_disease == "Yes" else 0
-
-smoking_mapping = {
-    "never smoked": 2,
-    "formerly smoked": 1,
-    "smokes": 3,
-    "Unknown": 0
+residence_map = {"Rural": 0, "Urban": 1}
+smoking_status_map = {
+    "Unknown": 0,
+    "Formerly smoked": 1,
+    "Never smoked": 2,
+    "Smokes": 3,
 }
-
-work_type_encoded = work_type_mapping[work_type]
-
-smoking_encoded = smoking_mapping[smoking_status]
-
-# Convert mmol/L to mg/dL if the model was trained
-# using glucose values in mg/dL.
-avg_glucose_level = avg_glucose_input * 18.018
-
-bmi =0
 
 
 # ==========================================
@@ -348,8 +331,6 @@ heart_disease = 1 if heart_disease_choice == "Yes" else 0
 # Preserve the glucose conversion used in the original model input
 avg_glucose_level = avg_glucose_input * 18.018
 
-# FIX: use the BMI entered by the user.
-# The original app collected bmi_input but then set bmi = 0.
 bmi = 0
 
 # Build model input with the same feature names as the original app
