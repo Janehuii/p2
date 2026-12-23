@@ -400,7 +400,11 @@ if predict_button:
                 <div class="result-description">
                     The model has classified this assessment
                     as higher risk. Please seek medical advice.
-                </div>
+                <audio autoplay>
+                <source src="https://cdn.pixabay.com/download/audio/2025/05/23/audio_67ba0ac874.mp3?filename=alerte-346112.mp3"
+                    type="audio/mpeg">
+                </audio>
+               
             </div>
             """, unsafe_allow_html=True)
 
