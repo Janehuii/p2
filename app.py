@@ -410,7 +410,7 @@ if predict_button:
 
             st.image(
                 "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnZ0Z2F1OHNueWozZHh3YW9vbTNiZTdjY2txeGhwZWMwaDBweHh1MSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/Mjk31gLRH3uQnKCsGX/giphy.gif",
-                use_container_width=True
+                use_container_width=True,
                 width=150
             )
 
@@ -430,7 +430,8 @@ if predict_button:
 
             st.image(
                 "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmg0b2twZXQzend6MDNzODI4dnUycGN1dGpwNXZ4NjY4dWl3MXg1cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/LpiVeIRgrqVsZJpM5H/giphy.gif",
-                use_container_width=True
+                use_container_width=True,
+                width=150
             )
 
     except Exception as e:
