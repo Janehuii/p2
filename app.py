@@ -18,21 +18,16 @@ st.set_page_config(
 
 components.html(
     """
-    <audio id="bgmusic" autoplay loop>
+    <audio id="bgmusic" loop>
         <source src="https://cdn.pixabay.com/download/audio/2025/04/10/audio_1c5f79278d.mp3?filename=kamhunt-80x27s-synth-dark-love-loop-325642.mp3"
                 type="audio/mpeg">
     </audio>
 
-    <script>
-        const audio = document.getElementById("bgmusic");
-        audio.volume = 0.3;
-
-        audio.play().catch(error => {
-            console.log("Browser requires user interaction to play music.");
-        });
-    </script>
+    <button onclick="document.getElementById('bgmusic').play()">
+        🎵 Start Music
+    </button>
     """,
-    height=0
+    height=60
 )
 
 st.markdown(
