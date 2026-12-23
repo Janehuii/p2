@@ -15,15 +15,25 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# Background music (hidden player + autoplay + loop)
-st.markdown(
+import streamlit.components.v1 as components
+
+components.html(
     """
-    <audio autoplay loop>
+    <audio id="bgmusic" autoplay loop>
         <source src="https://cdn.pixabay.com/download/audio/2025/04/10/audio_1c5f79278d.mp3?filename=kamhunt-80x27s-synth-dark-love-loop-325642.mp3"
                 type="audio/mpeg">
     </audio>
+
+    <script>
+        const audio = document.getElementById("bgmusic");
+        audio.volume = 0.3;
+
+        audio.play().catch(error => {
+            console.log("Browser requires user interaction to play music.");
+        });
+    </script>
     """,
-    unsafe_allow_html=True
+    height=0
 )
 
 st.markdown(
