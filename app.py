@@ -326,7 +326,7 @@ smoking_encoded = smoking_status_map[smoking_status]
 hypertension_encoded = 1 if hypertension == "Yes" else 0
 heart_disease_encoded = 1 if heart_disease == "Yes" else 0
 
-bmi = bmi_input
+bmi = 0
 
 # Convert glucose only if the model expects mg/dL
 avg_glucose_level = avg_glucose_input * 18.018
