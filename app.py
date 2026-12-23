@@ -282,27 +282,54 @@ with st.container(border=True):
         )
 
 
+
 # ==========================================
 # 6. ENCODE INPUT DATA
 # ==========================================
 
-# Encode categorical inputs exactly as in the existing application
-gender_map = {"Other": 0, "Male": 1, "Female": 2}
-ever_married_map = {"No": 0, "Yes": 1}
+gender_map = {
+    "Male": 1,
+    "Female": 2
+}
+
+ever_married_map = {
+    "No": 0,
+    "Yes": 1
+}
+
 work_type_map = {
     "Govt_job": 0,
     "Never_worked": 1,
     "Private": 2,
     "Self-employed": 3,
-    "Children": 4,
+    "children": 4
 }
-residence_map = {"Rural": 0, "Urban": 1}
+
+residence_map = {
+    "Rural": 0,
+    "Urban": 1
+}
+
 smoking_status_map = {
     "Unknown": 0,
-    "Formerly smoked": 1,
-    "Never smoked": 2,
-    "Smokes": 3,
+    "formerly smoked": 1,
+    "never smoked": 2,
+    "smokes": 3
 }
+
+gender_encoded = gender_map[gender]
+ever_married_encoded = ever_married_map[ever_married]
+work_type_encoded = work_type_map[work_type]
+residence_encoded = residence_map[residence_type]
+smoking_encoded = smoking_status_map[smoking_status]
+
+hypertension_encoded = 1 if hypertension == "Yes" else 0
+heart_disease_encoded = 1 if heart_disease == "Yes" else 0
+
+bmi = bmi_input
+
+# Convert glucose only if the model expects mg/dL
+avg_glucose_level = avg_glucose_input * 18.018
 
 
 # ==========================================
@@ -320,98 +347,90 @@ predict_button = st.button(
 # ==========================================
 # 8. PREDICTION AND RESULT
 # ==========================================
-gender_encoded = gender_map[gender]
-ever_married_encoded = ever_married_map[ever_married]
-work_type_encoded = work_type_map[work_type]
-residence_encoded = residence_map[residence_type]
-smoking_encoded = smoking_status_map[smoking_status]
-hypertension = 1 if hypertension_choice == "Yes" else 0
-heart_disease = 1 if heart_disease_choice == "Yes" else 0
 
-# Preserve the glucose conversion used in the original model input
-avg_glucose_level = avg_glucose_input * 18.018
+if predict_button:
 
-bmi = 0
+    input_data = pd.DataFrame([{
+        "gender": gender_encoded,
+        "age": age,
+        "hypertension": hypertension_encoded,
+        "heart_disease": heart_disease_encoded,
+        "ever_married": ever_married_encoded,
+        "work_type": work_type_encoded,
+        "Residence_type": residence_encoded,
+        "avg_glucose_level": avg_glucose_level,
+        "bmi": bmi,
+        "smoking_status": smoking_encoded
+    }])
 
-# Build model input with the same feature names as the original app
-input_data = pd.DataFrame({
-    "gender": [gender_encoded],
-    "age": [age],
-    "hypertension": [hypertension],
-    "heart_disease": [heart_disease],
-    "ever_married": [ever_married_encoded],
-    "work_type": [work_type_encoded],
-    "Residence_type": [residence_encoded],
-    "avg_glucose_level": [avg_glucose_level],
-    "bmi": [bmi],
-    "smoking_status": [smoking_encoded],
-})
-
-# Prediction
-if st.button("Predict"):
     try:
+
         prediction = int(model.predict(input_data)[0])
 
-        # Save the same encoded feature values used by the model
         database_record = {
-            "gender": int(gender_encoded),
-            "age": float(age),
-            "hypertension": int(hypertension),
-            "heart_disease": int(heart_disease),
-            "ever_married": int(ever_married_encoded),
-            "work_type": int(work_type_encoded),
-            "residence_type": int(residence_encoded),
-            "avg_glucose_level": float(avg_glucose_level),
-            "bmi": float(bmi),
-            "smoking_status": int(smoking_encoded),
-            "predicted_stroke": int(prediction)
+            "gender": gender_encoded,
+            "age": age,
+            "hypertension": hypertension_encoded,
+            "heart_disease": heart_disease_encoded,
+            "ever_married": ever_married_encoded,
+            "work_type": work_type_encoded,
+            "residence_type": residence_encoded,
+            "avg_glucose_level": avg_glucose_level,
+            "bmi": bmi,
+            "smoking_status": smoking_encoded,
+            "predicted_stroke": prediction
         }
-        save_prediction(database_record)
+
+        # Save to Supabase
+        try:
+            save_prediction(database_record)
+            st.success("Prediction saved successfully!")
+
+        except Exception as db_error:
+            st.warning("Prediction completed, but database saving failed.")
+            st.exception(db_error)
 
         if prediction == 1:
-            st.markdown(
-                """
-                <audio autoplay>
-                    <source src="https://cdn.pixabay.com/download/audio/2025/05/23/audio_67ba0ac874.mp3?filename=alerte-346112.mp3"
-                    type="audio/mpeg">
-                </audio>
-                """,
-                unsafe_allow_html=True
+
+            st.markdown("""
+            <div class="result-card high-risk">
+                <div class="result-title">
+                    🔴 Higher-Risk Prediction
+                </div>
+                <div class="result-description">
+                    The model has classified this assessment
+                    as higher risk. Please seek medical advice.
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+            st.image(
+                "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnZ0Z2F1OHNueWozZHh3YW9vbTNiZTdjY2txeGhwZWMwaDBweHh1MSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/Mjk31gLRH3uQnKCsGX/giphy.gif",
+                use_container_width=True
             )
 
-            col1, col2 = st.columns([3, 1])
-            with col1:
-                st.markdown(
-                    "<p style='color:red; font-size:24px; font-weight:bold;'>"
-                    "🔴 Prediction: High Risk of Stroke</p>",
-                    unsafe_allow_html=True
-                )
-            with col2:
-                st.image(
-                    "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnZ0Z2F1OHNueWozZHh3YW9vbTNiZTdjY2txeGhwZWMwaDBweHh1MSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/Mjk31gLRH3uQnKCsGX/giphy.gif",
-                    use_container_width=True
-                )
         else:
-            col1, col2 = st.columns([3, 1])
-            with col1:
-                st.markdown(
-                    "<p style='color:green; font-size:24px; font-weight:bold;'>"
-                    "🟢 Prediction: Low Risk of Stroke</p>",
-                    unsafe_allow_html=True
-                )
-            with col2:
-                st.image(
-                    "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmg0b2twZXQzend6MDNzODI4dnUycGN1dGpwNXZ4NjY4dWl3MXg1cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/LpiVeIRgrqVsZJpM5H/giphy.gif",
-                    use_container_width=True
-                )
+
+            st.markdown("""
+            <div class="result-card low-risk">
+                <div class="result-title">
+                    🟢 Lower-Risk Prediction
+                </div>
+                <div class="result-description">
+                    The model has classified this assessment
+                    as lower risk. Continue maintaining healthy habits.
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+            st.image(
+                "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmg0b2twZXQzend6MDNzODI4dnUycGN1dGpwNXZ4NjY4dWl3MXg1cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/LpiVeIRgrqVsZJpM5H/giphy.gif",
+                use_container_width=True
+            )
 
     except Exception as e:
-        st.error(
-            "The prediction or database save failed. "
-            "Check your Supabase settings and database table."
-        )
+        st.error("Prediction failed. Please check the error below.")
         st.exception(e)
-
 
 
 # ==========================================
