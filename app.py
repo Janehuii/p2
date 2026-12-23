@@ -390,51 +390,56 @@ if predict_button:
             st.warning("Prediction completed, but database saving failed.")
             st.exception(db_error)
 
-        if prediction == 1:
+if prediction == 1:
 
-            st.markdown("""
-            <div class="result-card high-risk">
-                <div class="result-title">
-                    🔴 Higher-Risk Prediction
-                </div>
-                <div class="result-description">
-                    The model has classified this assessment
-                    as higher risk. Please seek medical advice.
-                <audio autoplay>
-                <source src="https://cdn.pixabay.com/download/audio/2025/05/23/audio_67ba0ac874.mp3?filename=alerte-346112.mp3"
-                    type="audio/mpeg">
-                </audio>
-               
-            </div>
-            """, unsafe_allow_html=True)
-col1, col2, col3 = st.columns([1, 2, 1])
+    st.markdown("""
+    <div class="result-card high-risk">
+        <div class="result-title">
+            🔴 Higher-Risk Prediction
+        </div>
+        <div class="result-description">
+            The model has classified this assessment
+            as higher risk. Please seek medical advice.
+        </div>
+    </div>
 
-with col2:
-    st.image(
-                "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnZ0Z2F1OHNueWozZHh3YW9vbTNiZTdjY2txeGhwZWMwaDBweHh1MSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/Mjk31gLRH3uQnKCsGX/giphy.gif",
-                width=120
-            )
+    <audio autoplay>
+        <source src="https://cdn.pixabay.com/download/audio/2025/05/23/audio_67ba0ac874.mp3?filename=alerte-346112.mp3"
+        type="audio/mpeg">
+    </audio>
+    """, unsafe_allow_html=True)
 
-        else:
+    # Centered high-risk GIF
+    col1, col2, col3 = st.columns([1, 2, 1])
 
-            st.markdown("""
-            <div class="result-card low-risk">
-                <div class="result-title">
-                    🟢 Lower-Risk Prediction
-                </div>
-                <div class="result-description">
-                    The model has classified this assessment
-                    as lower risk. Continue maintaining healthy habits.
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
-col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        st.image(
+            "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnZ0Z2F1OHNueWozZHh3YW9vbTNiZTdjY2txeGhwZWMwaDBweHh1MSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/Mjk31gLRH3uQnKCsGX/giphy.gif",
+            width=120
+        )
 
-with col2:
-    st.image(
-        "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmg0b2twZXQzend6MDNzODI4dnUycGN1dGpwNXZ4NjY4dWl3MXg1cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/LpiVeIRgrqVsZJpM5H/giphy.gif",
-        width=80
-    )
+else:
+
+    st.markdown("""
+    <div class="result-card low-risk">
+        <div class="result-title">
+            🟢 Lower-Risk Prediction
+        </div>
+        <div class="result-description">
+            The model has classified this assessment
+            as lower risk. Continue maintaining healthy habits.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Centered low-risk GIF
+    col1, col2, col3 = st.columns([1, 2, 1])
+
+    with col2:
+        st.image(
+            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmg0b2twZXQzend6MDNzODI4dnUycGN1dGpwNXZ4NjY4dWl3MXg1cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/LpiVeIRgrqVsZJpM5H/giphy.gif",
+            width=80
+        )
 
     except Exception as e:
         st.error("Prediction failed. Please check the error below.")
