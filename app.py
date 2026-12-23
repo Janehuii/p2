@@ -18,7 +18,7 @@ st.set_page_config(
 components.html(
     """
     <audio id="bgmusic" autoplay loop>
-        <source src="https://cdn.pixabay.com/download/audio/2025/04/10/audio_1c5f79278d.mp3?filename=kamhunt-80x27s-synth-dark-love-loop-325642.mp3"
+        <source src="https://cdn.pixabay.com/download/audio/2026/02/11/audio_138e1f3895.mp3?filename=prettyjohn1-corporate-background-music_33sec-483404.mp3"
                 type="audio/mpeg">
     </audio>
 
