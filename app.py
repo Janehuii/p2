@@ -1,15 +1,14 @@
 
 import streamlit as st
-import streamlit.components.v1 as components
 import pandas as pd
 import joblib
 
 from database import save_prediction, get_prediction_history
 
 
-# =========================================================
+# =====================================================
 # 1. PAGE CONFIGURATION
-# =========================================================
+# =====================================================
 
 st.set_page_config(
     page_title="StrokeGuard AI",
@@ -19,9 +18,9 @@ st.set_page_config(
 )
 
 
-# =========================================================
-# 2. LOAD MACHINE LEARNING MODEL
-# =========================================================
+# =====================================================
+# 2. LOAD MODEL
+# =====================================================
 
 @st.cache_resource
 def load_model():
@@ -31,9 +30,9 @@ def load_model():
 model = load_model()
 
 
-# =========================================================
-# 3. CUSTOM CSS DESIGN
-# =========================================================
+# =====================================================
+# 3. CUSTOM CSS
+# =====================================================
 
 st.markdown("""
 <style>
@@ -52,13 +51,6 @@ html, body, [class*="css"] {
     max-width: 1150px;
     padding-top: 2rem;
     padding-bottom: 3rem;
-}
-
-/* Main headings */
-
-h1, h2, h3 {
-    color: #142D4E !important;
-    font-weight: 800 !important;
 }
 
 /* Header */
@@ -91,7 +83,14 @@ h1, h2, h3 {
     margin-top: 8px;
 }
 
-/* Section cards */
+/* Headings */
+
+h1, h2, h3 {
+    color: #142D4E !important;
+    font-weight: 800 !important;
+}
+
+/* Cards */
 
 div[data-testid="stVerticalBlockBorderWrapper"] {
     background: white;
@@ -100,7 +99,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     box-shadow: 0 4px 15px rgba(20,45,78,0.04);
 }
 
-/* Input labels */
+/* Inputs */
 
 label {
     color: #334155 !important;
@@ -115,43 +114,24 @@ label {
     color: white;
     border: none;
     border-radius: 12px;
-    padding: 13px 20px;
+    padding: 13px;
     font-weight: 700;
     font-size: 16px;
-    transition: 0.25s;
 }
 
 .stButton > button:hover {
     background: #0F766E;
     color: white;
     border: none;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(13,148,136,0.2);
 }
 
 /* Tabs */
-
-.stTabs [data-baseweb="tab-list"] {
-    gap: 15px;
-    background: transparent;
-}
 
 .stTabs [data-baseweb="tab"] {
     background: white;
     border-radius: 10px;
     padding: 12px 20px;
     font-weight: 600;
-    color: #334155;
-}
-
-.stTabs [aria-selected="true"] {
-    color: #0D9488 !important;
-}
-
-/* Divider */
-
-hr {
-    border-color: #DCE7EF;
 }
 
 /* Footer */
@@ -179,13 +159,12 @@ footer {
 """, unsafe_allow_html=True)
 
 
-# =========================================================
-# 4. APPLICATION HEADER
-# =========================================================
+# =====================================================
+# 4. HEADER
+# =====================================================
 
 st.markdown("""
 <div class="hero">
-
     <div class="hero-label">
         AI-POWERED HEALTHCARE
     </div>
@@ -201,14 +180,13 @@ st.markdown("""
     <div style="color:#CBD5E1;font-size:13px;margin-top:18px;">
         Machine Learning • Health Assessment • Data Analytics
     </div>
-
 </div>
 """, unsafe_allow_html=True)
 
 
-# =========================================================
-# 5. NAVIGATION TABS
-# =========================================================
+# =====================================================
+# 5. NAVIGATION
+# =====================================================
 
 tab1, tab2, tab3 = st.tabs([
     "🧠 Risk Prediction",
@@ -217,22 +195,20 @@ tab1, tab2, tab3 = st.tabs([
 ])
 
 
-# =========================================================
+# =====================================================
 # 6. PREDICTION PAGE
-# =========================================================
+# =====================================================
 
 with tab1:
 
     st.subheader("Patient Assessment")
 
     st.caption(
-        "Enter the patient's information to perform "
-        "a machine-learning-based stroke assessment."
+        "Enter patient information for machine-learning-based "
+        "stroke risk assessment."
     )
 
-    # ---------------------------------------------
     # PERSONAL INFORMATION
-    # ---------------------------------------------
 
     with st.container(border=True):
 
@@ -279,9 +255,7 @@ with tab1:
 
     st.write("")
 
-    # ---------------------------------------------
     # HEALTH INFORMATION
-    # ---------------------------------------------
 
     with st.container(border=True):
 
@@ -306,12 +280,12 @@ with tab1:
                 step=0.1
             )
 
+        with col4:
+
             hypertension_choice = st.selectbox(
                 "Hypertension",
                 ["No", "Yes"]
             )
-
-        with col4:
 
             heart_disease_choice = st.selectbox(
                 "Heart Disease",
@@ -330,9 +304,7 @@ with tab1:
 
     st.write("")
 
-    # ---------------------------------------------
     # ENCODING
-    # ---------------------------------------------
 
     gender_map = {
         "Other": 0,
@@ -374,19 +346,12 @@ with tab1:
     hypertension = 1 if hypertension_choice == "Yes" else 0
     heart_disease = 1 if heart_disease_choice == "Yes" else 0
 
-    # Use actual BMI entered by user
     bmi = bmi_input
 
-    # Convert mmol/L to mg/dL
-    # Assumes original model was trained using mg/dL
+    # Confirm this conversion matches model training units
     avg_glucose_level = avg_glucose_input * 18.018
 
-    # ---------------------------------------------
-    # MODEL INPUT
-    # ---------------------------------------------
-
     input_data = pd.DataFrame({
-
         "gender": [gender_encoded],
         "age": [age],
         "hypertension": [hypertension],
@@ -397,19 +362,13 @@ with tab1:
         "avg_glucose_level": [avg_glucose_level],
         "bmi": [bmi],
         "smoking_status": [smoking_encoded]
-
     })
 
-    # ---------------------------------------------
     # PREDICTION BUTTON
-    # ---------------------------------------------
-
-    st.write("")
 
     left, center, right = st.columns([1, 2, 1])
 
     with center:
-
         predict_button = st.button(
             "🔍 Assess Stroke Risk",
             use_container_width=True
@@ -417,20 +376,18 @@ with tab1:
 
     if predict_button:
 
-        try:
+        if bmi_input <= 0 or avg_glucose_input <= 0:
+            st.error("Please enter valid BMI and glucose values.")
 
-            if bmi_input <= 0 or avg_glucose_input <= 0:
-                st.error("Please enter valid BMI and glucose values.")
+        else:
 
-            else:
+            try:
 
                 with st.spinner("Analyzing patient information..."):
 
                     prediction = int(model.predict(input_data)[0])
 
-                    # Save prediction to Supabase
                     database_record = {
-
                         "gender": int(gender_encoded),
                         "age": float(age),
                         "hypertension": int(hypertension),
@@ -442,13 +399,11 @@ with tab1:
                         "bmi": float(bmi),
                         "smoking_status": int(smoking_encoded),
                         "predicted_stroke": int(prediction)
-
                     }
 
                     save_prediction(database_record)
 
                 st.divider()
-
                 st.subheader("Assessment Result")
 
                 if prediction == 1:
@@ -462,14 +417,12 @@ with tab1:
                         text-align:center;
                     ">
                         <div style="font-size:45px;">⚠️</div>
-
                         <h2 style="color:#BE123C !important;">
                             Higher Predicted Risk
                         </h2>
-
                         <p style="color:#881337;">
-                            The machine learning model classified
-                            this assessment as stroke-positive.
+                            The model classified this assessment
+                            as stroke-positive.
                         </p>
                     </div>
                     """, unsafe_allow_html=True)
@@ -480,9 +433,8 @@ with tab1:
                     )
 
                     st.warning(
-                        "Please seek assessment from a qualified "
-                        "healthcare professional. This result is not "
-                        "a medical diagnosis."
+                        "Seek assessment from a qualified healthcare "
+                        "professional. This is not a medical diagnosis."
                     )
 
                 else:
@@ -496,14 +448,12 @@ with tab1:
                         text-align:center;
                     ">
                         <div style="font-size:45px;">✓</div>
-
                         <h2 style="color:#047857 !important;">
                             Lower Predicted Risk
                         </h2>
-
                         <p style="color:#065F46;">
-                            The machine learning model classified
-                            this assessment as stroke-negative.
+                            The model classified this assessment
+                            as stroke-negative.
                         </p>
                     </div>
                     """, unsafe_allow_html=True)
@@ -514,32 +464,28 @@ with tab1:
                     )
 
                     st.info(
-                        "Continue maintaining healthy lifestyle habits "
-                        "and attend routine health assessments."
+                        "Continue healthy lifestyle habits and "
+                        "routine health assessments."
                     )
 
-                st.success("Prediction successfully saved.")
+                st.success("Prediction saved successfully.")
 
-        except Exception as e:
+            except Exception as e:
 
-            st.error(
-                "Prediction or database saving failed. "
-                "Please check your model and Supabase settings."
-            )
-
-            st.exception(e)
+                st.error("Prediction or database saving failed.")
+                st.exception(e)
 
 
-# =========================================================
+# =====================================================
 # 7. ANALYTICS DASHBOARD
-# =========================================================
+# =====================================================
 
 with tab2:
 
-    st.subheader("📊 Prediction Analytics")
+    st.subheader("📊 Analytics Dashboard")
 
     st.caption(
-        "Overview of prediction records stored in your database."
+        "Overview of prediction records stored in Supabase."
     )
 
     try:
@@ -557,102 +503,75 @@ with tab2:
 
             st.info("No prediction records available yet.")
 
+        elif "predicted_stroke" not in df.columns:
+
+            st.warning("Prediction column not found in database.")
+
         else:
 
-            if "predicted_stroke" in df.columns:
+            labels = pd.to_numeric(
+                df["predicted_stroke"],
+                errors="coerce"
+            )
 
-                total = len(df)
+            total = len(df)
+            high = int((labels == 1).sum())
+            low = int((labels == 0).sum())
 
-                high_risk = (
-                    pd.to_numeric(
-                        df["predicted_stroke"],
-                        errors="coerce"
-                    ) == 1
-                ).sum()
+            col1, col2, col3 = st.columns(3)
 
-                low_risk = (
-                    pd.to_numeric(
-                        df["predicted_stroke"],
-                        errors="coerce"
-                    ) == 0
-                ).sum()
+            col1.metric("Total Predictions", total)
+            col2.metric("Higher Predicted Risk", high)
+            col3.metric("Lower Predicted Risk", low)
 
-                col1, col2, col3 = st.columns(3)
+            st.divider()
 
-                col1.metric(
-                    "Total Predictions",
-                    total
-                )
+            st.markdown("### Prediction Distribution")
 
-                col2.metric(
+            chart_df = pd.DataFrame({
+                "Category": [
                     "Higher Predicted Risk",
-                    int(high_risk)
-                )
+                    "Lower Predicted Risk"
+                ],
+                "Count": [high, low]
+            })
 
-                col3.metric(
-                    "Lower Predicted Risk",
-                    int(low_risk)
-                )
+            st.bar_chart(
+                chart_df.set_index("Category")
+            )
 
-                st.divider()
+            if "age" in df.columns:
 
-                st.markdown("### Prediction Distribution")
+                st.markdown("### Age Distribution")
 
-                chart_data = pd.DataFrame({
-                    "Category": [
-                        "Higher Predicted Risk",
-                        "Lower Predicted Risk"
-                    ],
-                    "Count": [
-                        int(high_risk),
-                        int(low_risk)
-                    ]
-                })
+                ages = pd.to_numeric(
+                    df["age"],
+                    errors="coerce"
+                ).dropna()
 
-                st.bar_chart(
-                    chart_data.set_index("Category")
-                )
-
-                if "age" in df.columns:
-
-                    st.markdown("### Age Distribution")
-
-                    age_data = pd.to_numeric(
-                        df["age"],
-                        errors="coerce"
-                    ).dropna()
-
-                    if not age_data.empty:
-
-                        st.bar_chart(
-                            age_data.value_counts(
-                                bins=10
-                            ).sort_index()
-                        )
-
-            else:
-
-                st.warning(
-                    "The database records do not contain "
-                    "the predicted_stroke column."
-                )
+                if not ages.empty:
+                    st.bar_chart(
+                        ages.value_counts(
+                            bins=10
+                        ).sort_index()
+                    )
 
     except Exception as e:
 
-        st.error("Unable to load dashboard data.")
+        st.error("Unable to load dashboard.")
         st.exception(e)
 
 
-# =========================================================
+# =====================================================
 # 8. PREDICTION HISTORY
-# =========================================================
+# =====================================================
 
 with tab3:
 
     st.subheader("📋 Prediction History")
 
     st.caption(
-        "Review previously submitted prediction records."
+        "View and download previous prediction records."
     )
 
     try:
@@ -673,21 +592,21 @@ with tab3:
         else:
 
             st.success(
-                f"{len(history_df)} prediction records retrieved."
+                f"{len(history_df)} records retrieved."
             )
 
-            # Display records
             st.dataframe(
                 history_df,
                 use_container_width=True,
                 hide_index=True
             )
 
-            # Download records
-            csv = history_df.to_csv(index=False).encode("utf-8")
+            csv = history_df.to_csv(
+                index=False
+            ).encode("utf-8")
 
             st.download_button(
-                label="⬇️ Download Prediction History",
+                "⬇️ Download Prediction History",
                 data=csv,
                 file_name="stroke_prediction_history.csv",
                 mime="text/csv"
@@ -699,9 +618,9 @@ with tab3:
         st.exception(e)
 
 
-# =========================================================
+# =====================================================
 # 9. FOOTER
-# =========================================================
+# =====================================================
 
 st.markdown("""
 <div class="footer">
@@ -725,3 +644,4 @@ st.markdown("""
 
 </div>
 """, unsafe_allow_html=True)
+
