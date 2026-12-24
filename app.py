@@ -34,7 +34,7 @@ components.html("""
 </audio>  
 <script>
     const audio = document.getElementById("bgmusic");
-    audio.volume = 0.3;
+    audio.volume = 0.2;
 </script>
 """, height=0)
 # ==========================================
@@ -172,16 +172,21 @@ st.markdown("""
     color: #173653 !important;
 }
 
-.stButton > button {
-   { font-size: 30px !important;
-    font-weight: 900 !important;
+div[data-testid="stButton"] > button {
+    background-color: #16a34a !important;
+    background-image: linear-gradient(100deg, #16a34a, #22c55e) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px !important;
     height: 75px !important;
     min-height: 75px !important;
     width: 100% !important;
-    color: white !important;
-    background: linear-gradient(100deg, #16a34a, #22c55e) !important;
-    border: none !important;
-    border-radius: 12px !important;
+}
+
+div[data-testid="stButton"] > button p {
+    font-size: 30px !important;
+    font-weight: 900 !important;
+    color: #ffffff !important;
 }
 }
 
