@@ -145,7 +145,7 @@ div[data-baseweb="popover"] li:hover {
 .stDateInput input {
     background-color: #ffffff !important;
     color: #173653 !important;
-    font-size: 22px !important;
+    font-size: 16px !important;
     min-height: 48px !important;
     border-radius: 10px !important;
 }
