@@ -113,28 +113,28 @@ st.markdown("""
 .stDateInput label,
 .stRadio > label,
 .stSlider label {
-    font-size: 24px !important;
-    font-weight: 1000 !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
     color: #102b4e !important;
     font-family: 'DM Sans', sans-serif !important;
 }
 
 /* Dropdown selected text */
 .stSelectbox div[data-baseweb="select"] span {
-    font-size: 18px !important;
-    font-weight: 600 !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
 }
 
 /* Number input text */
 .stNumberInput input {
-    font-size: 18px !important;
-    font-weight: 600 !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
 }
 
 /* Radio option text */
 .stRadio div[role="radiogroup"] label p {
-    font-size: 18px !important;
-    font-weight: 600 !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
 }
 .stSelectbox div[data-baseweb="select"] > div {
     background-color: #ffffff !important;
