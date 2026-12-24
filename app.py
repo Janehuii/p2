@@ -184,7 +184,7 @@ div[data-testid="stButton"] > button {
 }
 
 div[data-testid="stButton"] > button p {
-    font-size: 30px !important;
+    font-size: 24px !important;
     font-weight: 900 !important;
     color: #ffffff !important;
 }
