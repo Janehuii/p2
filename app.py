@@ -114,10 +114,12 @@ st.markdown("""
     font-weight: 1000 !important;
     color: #102b4e !important;
 }
-.stNumberInput label{
-    font-size: 22px !important;
-    font-weight: 1000 !important;
+.stNumberInput label {
+    font-size: 26px !important;
+    font-weight: 900 !important;
     color: #102b4e !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
 }
 .stTextInput label,{
     font-size: 22px !important;
