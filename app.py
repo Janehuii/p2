@@ -118,8 +118,8 @@ st.markdown("""
 .stRadio [data-testid="stWidgetLabel"] p,
 .stSlider [data-testid="stWidgetLabel"] p {
 
-    font-size: 26px !important;
-    font-weight: 900 !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
     color: #102b4e !important;
     font-family: 'DM Sans', sans-serif !important;
 }
