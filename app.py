@@ -106,6 +106,36 @@ st.markdown("""
     margin-bottom: 20px;
 }
 /* Dropdown selection box */
+/* Make ALL input variable labels bold and larger */
+.stSelectbox label,
+.stNumberInput label,
+.stTextInput label,
+.stDateInput label,
+.stRadio > label,
+.stSlider label {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #102b4e !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
+
+/* Dropdown selected text */
+.stSelectbox div[data-baseweb="select"] span {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+}
+
+/* Number input text */
+.stNumberInput input {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+}
+
+/* Radio option text */
+.stRadio div[role="radiogroup"] label p {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+}
 .stSelectbox div[data-baseweb="select"] > div {
     background-color: #ffffff !important;
     border: 1px solid #cbd5e1 !important;
