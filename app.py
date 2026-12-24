@@ -110,6 +110,8 @@ st.markdown("""
     background-color: #ffffff !important;
     border: 1px solid #cbd5e1 !important;
     border-radius: 10px !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
     min-height: 52px !important;
 }
 
