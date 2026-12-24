@@ -87,7 +87,7 @@ st.markdown("""
 
 .hero-subtitle {
     color: #d8e9f2;
-    font-size: 30px;
+    font-size: 20px;
     margin-top: 12px;
     line-height: 1.7;
 }
