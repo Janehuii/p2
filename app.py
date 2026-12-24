@@ -34,7 +34,7 @@ components.html("""
 </audio>  
 <script>
     const audio = document.getElementById("bgmusic");
-    audio.volume = 0.05;
+    audio.volume = 0.03;
 </script>
 """, height=0)
 # ==========================================
