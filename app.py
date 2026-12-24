@@ -115,8 +115,8 @@ st.markdown("""
 .stDateInput label,
 .stRadio > label,
 .stSlider label {
-    font-size: 19px !important;
-    font-weight: 700 !important;
+    font-size: 22px !important;
+    font-weight: 900 !important;
     color: #102b4e !important;
     font-family: 'DM Sans', sans-serif !important;
 }
