@@ -56,6 +56,15 @@ st.markdown("""
     padding-bottom: 3rem;
 }
 
+/* WHITE CONTAINER */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #ffffff !important;
+    border: 1px solid #dce5ed !important;
+    border-radius: 18px !important;
+    padding: 20px !important;
+    box-shadow: 0 5px 18px rgba(16, 43, 78, 0.06);
+}
+
 #MainMenu, footer {
     visibility: hidden;
 }
@@ -263,15 +272,6 @@ Enter your information below to perform a stroke risk prediction.
 
 with st.container(border=True):
   
-    /* WHITE CONTAINER */
-div[data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #ffffff !important;
-    border: 1px solid #dce5ed !important;
-    border-radius: 18px !important;
-    padding: 20px !important;
-    box-shadow: 0 5px 18px rgba(16, 43, 78, 0.06);
-}
-
     st.markdown("### 👤 Personal Information")
 
     col1, col2 = st.columns(2)
