@@ -178,8 +178,8 @@ st.markdown("""
     border: none !important;
     border-radius: 12px;
     height: 58px;
-    font-weight: 700;
-    font-size: 22px;
+    font-weight: 800;
+    font-size: 26px;
     width: 100%;
     transition: 0.2s ease;
 }
@@ -413,7 +413,7 @@ avg_glucose_level = avg_glucose_input * 18.018
 st.markdown("<br>", unsafe_allow_html=True)
 
 predict_button = st.button(
-    "🧠 Predict Stroke Risk",
+    "🧠 Predict",
     use_container_width=True
 )
 
