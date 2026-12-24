@@ -56,13 +56,13 @@ st.markdown("""
     padding-bottom: 3rem;
 }
 
-/* WHITE CONTAINER */
-div[data-testid="stVerticalBlockBorderWrapper"] {
+/* PATIENT INFORMATION WHITE CONTAINER */
+.st-key-patient_info {
     background-color: #ffffff !important;
     border: 1px solid #dce5ed !important;
     border-radius: 18px !important;
-    padding: 20px !important;
-    box-shadow: 0 5px 18px rgba(16, 43, 78, 0.06);
+    padding: 25px !important;
+    box-shadow: 0 5px 18px rgba(16, 43, 78, 0.08);
 }
 
 #MainMenu, footer {
@@ -270,7 +270,7 @@ Enter your information below to perform a stroke risk prediction.
 """, unsafe_allow_html=True)
 
 
-with st.container(border=True):
+with st.container(border=True, key="patient_info"):
   
     st.markdown("### 👤 Personal Information")
 
