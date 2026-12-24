@@ -109,7 +109,11 @@ st.markdown("""
    INPUT VARIABLE LABELS - BOLD
 ================================= */
 
-.stSelectbox label,
+.stSelectbox label {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: #102b4e !important;
+}
 .stNumberInput label,
 .stTextInput label,
 .stDateInput label,
