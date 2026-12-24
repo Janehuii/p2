@@ -129,7 +129,11 @@ st.markdown("""
     font-weight: 1000 !important;
     color: #102b4e !important;
 }
-.stRadio > label,
+.stRadio > label{
+    font-size: 22px !important;
+    font-weight: 1000 !important;
+    color: #102b4e !important;
+}
 .stSlider label {
     font-size: 22px !important;
     font-weight: 600 !important;
