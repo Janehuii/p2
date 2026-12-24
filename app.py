@@ -105,92 +105,59 @@ st.markdown("""
     font-weight: 400;
     margin-bottom: 20px;
 }
-/* Dropdown selection box */
-/* Make ALL input variable labels bold and larger */
+/* =================================
+   INPUT VARIABLE LABELS - BOLD
+================================= */
+
 .stSelectbox label,
 .stNumberInput label,
 .stTextInput label,
 .stDateInput label,
 .stRadio > label,
 .stSlider label {
-    font-size: 20px !important;
+    font-size: 19px !important;
     font-weight: 700 !important;
     color: #102b4e !important;
     font-family: 'DM Sans', sans-serif !important;
 }
 
-/* Dropdown selected text */
+/* =================================
+   DROPDOWN ANSWERS - NORMAL
+================================= */
+
 .stSelectbox div[data-baseweb="select"] span {
-    font-size: 22px !important;
-    font-weight: 800 !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    color: #173653 !important;
 }
 
-/* Number input text */
+/* =================================
+   NUMBER INPUT ANSWERS - NORMAL
+================================= */
+
 .stNumberInput input {
-    font-size: 22px !important;
-    font-weight: 800 !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    color: #173653 !important;
 }
 
-/* Radio option text */
+/* =================================
+   TEXT INPUT ANSWERS - NORMAL
+================================= */
+
+.stTextInput input {
+    font-size: 18px !important;
+    font-weight: 400 !important;
+}
+
+/* =================================
+   RADIO OPTIONS - NORMAL
+================================= */
+
 .stRadio div[role="radiogroup"] label p {
-    font-size: 22px !important;
-    font-weight: 800 !important;
-}
-.stSelectbox div[data-baseweb="select"] > div {
-    background-color: #ffffff !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 10px !important;
-    font-size: 22px !important;
-    font-weight: 800 !important;
-    min-height: 52px !important;
-}
-
-/* Dropdown selected text */
-.stSelectbox div[data-baseweb="select"] span {
+    font-size: 18px !important;
+    font-weight: 400 !important;
     color: #173653 !important;
-    font-size: 22px !important;
-    font-weight: 800 !important;
-}
-
-/* Dropdown options */
-div[data-baseweb="popover"] li {
-    background-color: #ffffff !important;
-    color: #173653 !important;
-    font-size: 22px !important;
-    padding: 12px !important;
-}
-
-/* Dropdown options hover */
-div[data-baseweb="popover"] li:hover {
-    background-color: #e8f5f4 !important;
-}
-
-/* Radio buttons */
-.stRadio label {
-    font-size: 22px !important;
-    color: #173653 !important;
-}
-
-/* Input boxes */
-.stNumberInput input,
-.stTextInput input,
-.stDateInput input {
-    background-color: #ffffff !important;
-    color: #173653 !important;
-    font-size: 16px !important;
-    min-height: 48px !important;
-    border-radius: 10px !important;
-}
-.stButton > button {
-    background: linear-gradient(100deg, #087e83, #13a89a);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    height: 52px;
-    font-weight: 700;
-    font-size: 22px;
-    width: 100%;
-    transition: 0.2s ease;
 }
 
 .stButton > button:hover {
