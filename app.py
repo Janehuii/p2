@@ -179,7 +179,7 @@ st.markdown("""
     height: 75px !important;
     min-height: 75px !important;
     width: 100% !important;
-    color: white !important;
+    color: green !important;
 }
 }
 
