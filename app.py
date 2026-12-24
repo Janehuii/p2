@@ -102,6 +102,7 @@ st.markdown("""
 .section-subtitle {
     color: #718096;
     font-size: 18px;
+    font-weight: 400;
     margin-bottom: 20px;
 }
 /* Dropdown selection box */
