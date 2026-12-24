@@ -160,13 +160,25 @@ st.markdown("""
     color: #173653 !important;
 }
 
-.stButton > button:hover {
-    background: linear-gradient(100deg, #06666c, #0d9187);
-    color: #173653;
-    transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgba(8,126,131,0.2);
+.stButton > button {
+    background: linear-gradient(100deg, #16a34a, #22c55e) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px;
+    height: 58px;
+    font-weight: 700;
+    font-size: 22px;
+    width: 100%;
+    transition: 0.2s ease;
 }
 
+/* Hover effect */
+.stButton > button:hover {
+    background: linear-gradient(100deg, #15803d, #16a34a) !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(22,163,74,0.25);
+}
 .result-card {
     padding: 25px;
     border-radius: 18px;
