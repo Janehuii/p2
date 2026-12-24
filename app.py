@@ -124,7 +124,7 @@ st.markdown("""
 div[data-baseweb="popover"] li {
     background-color: #ffffff !important;
     color: #173653 !important;
-    font-size: 16px !important;
+    font-size: 22px !important;
     padding: 12px !important;
 }
 
@@ -135,7 +135,7 @@ div[data-baseweb="popover"] li:hover {
 
 /* Radio buttons */
 .stRadio label {
-    font-size: 17px !important;
+    font-size: 22px !important;
     color: #173653 !important;
 }
 
@@ -145,7 +145,7 @@ div[data-baseweb="popover"] li:hover {
 .stDateInput input {
     background-color: #ffffff !important;
     color: #173653 !important;
-    font-size: 17px !important;
+    font-size: 22px !important;
     min-height: 48px !important;
     border-radius: 10px !important;
 }
@@ -156,7 +156,7 @@ div[data-baseweb="popover"] li:hover {
     border-radius: 12px;
     height: 52px;
     font-weight: 700;
-    font-size: 16px;
+    font-size: 22px;
     width: 100%;
     transition: 0.2s ease;
 }
