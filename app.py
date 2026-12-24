@@ -173,15 +173,14 @@ st.markdown("""
 }
 
 .stButton > button {
-    background: linear-gradient(100deg, #16a34a, #22c55e) !important;
-    color: #ffffff !important;
-    border: none !important;
-    border-radius: 12px;
-    height: 58px;
-    font-weight: 800;
-    font-size: 26px;
-    width: 100%;
-    transition: 0.2s ease;
+   {
+    font-size: 30px !important;
+    font-weight: 900 !important;
+    height: 75px !important;
+    min-height: 75px !important;
+    width: 100% !important;
+    color: white !important;
+}
 }
 
 /* Hover effect */
