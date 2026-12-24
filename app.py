@@ -104,7 +104,50 @@ st.markdown("""
     font-size: 13px;
     margin-bottom: 20px;
 }
+/* Dropdown selection box */
+.stSelectbox div[data-baseweb="select"] > div {
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    min-height: 52px !important;
+}
 
+/* Dropdown selected text */
+.stSelectbox div[data-baseweb="select"] span {
+    color: #173653 !important;
+    font-size: 17px !important;
+    font-weight: 500 !important;
+}
+
+/* Dropdown options */
+div[data-baseweb="popover"] li {
+    background-color: #ffffff !important;
+    color: #173653 !important;
+    font-size: 16px !important;
+    padding: 12px !important;
+}
+
+/* Dropdown options hover */
+div[data-baseweb="popover"] li:hover {
+    background-color: #e8f5f4 !important;
+}
+
+/* Radio buttons */
+.stRadio label {
+    font-size: 17px !important;
+    color: #173653 !important;
+}
+
+/* Input boxes */
+.stNumberInput input,
+.stTextInput input,
+.stDateInput input {
+    background-color: #ffffff !important;
+    color: #173653 !important;
+    font-size: 17px !important;
+    min-height: 48px !important;
+    border-radius: 10px !important;
+}
 .stButton > button {
     background: linear-gradient(100deg, #087e83, #13a89a);
     color: white;
