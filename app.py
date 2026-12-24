@@ -111,16 +111,28 @@ st.markdown("""
 
 .stSelectbox label {
     font-size: 22px !important;
-    font-weight: 800 !important;
+    font-weight: 1000 !important;
     color: #102b4e !important;
 }
-.stNumberInput label,
-.stTextInput label,
-.stDateInput label,
+.stNumberInput label{
+    font-size: 22px !important;
+    font-weight: 1000 !important;
+    color: #102b4e !important;
+}
+.stTextInput label,{
+    font-size: 22px !important;
+    font-weight: 1000 !important;
+    color: #102b4e !important;
+}
+.stDateInput label{
+    font-size: 22px !important;
+    font-weight: 1000 !important;
+    color: #102b4e !important;
+}
 .stRadio > label,
 .stSlider label {
     font-size: 22px !important;
-    font-weight: 900 !important;
+    font-weight: 600 !important;
     color: #102b4e !important;
     font-family: 'DM Sans', sans-serif !important;
 }
