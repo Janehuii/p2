@@ -109,36 +109,17 @@ st.markdown("""
    INPUT VARIABLE LABELS - BOLD
 ================================= */
 
-.stSelectbox label {
-    font-size: 22px !important;
-    font-weight: 1000 !important;
-    color: #102b4e !important;
-}
-.stNumberInput label {
+/* MAKE ALL INPUT LABELS BIGGER AND BOLDER */
+
+.stSelectbox [data-testid="stWidgetLabel"] p,
+.stNumberInput [data-testid="stWidgetLabel"] p,
+.stTextInput [data-testid="stWidgetLabel"] p,
+.stDateInput [data-testid="stWidgetLabel"] p,
+.stRadio [data-testid="stWidgetLabel"] p,
+.stSlider [data-testid="stWidgetLabel"] p {
+
     font-size: 26px !important;
     font-weight: 900 !important;
-    color: #102b4e !important;
-    font-family: 'DM Sans', sans-serif !important;
-}
-}
-.stTextInput label,{
-    font-size: 22px !important;
-    font-weight: 1000 !important;
-    color: #102b4e !important;
-}
-.stDateInput label{
-    font-size: 22px !important;
-    font-weight: 1000 !important;
-    color: #102b4e !important;
-}
-.stRadio > label{
-    font-size: 22px !important;
-    font-weight: 1000 !important;
-    color: #102b4e !important;
-}
-.stSlider label {
-    font-size: 22px !important;
-    font-weight: 600 !important;
     color: #102b4e !important;
     font-family: 'DM Sans', sans-serif !important;
 }
