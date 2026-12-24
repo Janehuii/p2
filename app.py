@@ -87,21 +87,21 @@ st.markdown("""
 
 .hero-subtitle {
     color: #d8e9f2;
-    font-size: 15px;
+    font-size: 30px;
     margin-top: 12px;
     line-height: 1.7;
 }
 
 .section-title {
     color: #173653;
-    font-size: 21px;
+    font-size: 24px;
     font-weight: 700;
     margin-bottom: 5px;
 }
 
 .section-subtitle {
     color: #718096;
-    font-size: 13px;
+    font-size: 18px;
     margin-bottom: 20px;
 }
 /* Dropdown selection box */
