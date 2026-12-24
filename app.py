@@ -162,7 +162,7 @@ st.markdown("""
 
 .stButton > button:hover {
     background: linear-gradient(100deg, #06666c, #0d9187);
-    color: white;
+    color: #173653;
     transform: translateY(-2px);
     box-shadow: 0 7px 18px rgba(8,126,131,0.2);
 }
