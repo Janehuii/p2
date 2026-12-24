@@ -173,13 +173,15 @@ st.markdown("""
 }
 
 .stButton > button {
-   {
-    font-size: 30px !important;
+   { font-size: 30px !important;
     font-weight: 900 !important;
     height: 75px !important;
     min-height: 75px !important;
     width: 100% !important;
-    color: green !important;
+    color: white !important;
+    background: linear-gradient(100deg, #16a34a, #22c55e) !important;
+    border: none !important;
+    border-radius: 12px !important;
 }
 }
 
