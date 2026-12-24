@@ -140,16 +140,16 @@ st.markdown("""
     background-color: #ffffff !important;
     border: 1px solid #cbd5e1 !important;
     border-radius: 10px !important;
-    font-size: 20px !important;
-    font-weight: 700 !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
     min-height: 52px !important;
 }
 
 /* Dropdown selected text */
 .stSelectbox div[data-baseweb="select"] span {
     color: #173653 !important;
-    font-size: 17px !important;
-    font-weight: 500 !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
 }
 
 /* Dropdown options */
