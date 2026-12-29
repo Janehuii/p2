@@ -371,9 +371,9 @@ with st.container(border=True, key="patient_info"):
         smoking_status = st.selectbox(
             "Smoking Status",
             [
-                "Never smoked",
-                "Formerly smoked",
-                "Smokes",
+                "never smoked",
+                "formerly smoked",
+                "smokes",
                 "Unknown"
             ]
         )
