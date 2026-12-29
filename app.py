@@ -409,9 +409,9 @@ residence_map = {
 
 smoking_status_map = {
     "Unknown": 0,
-    "formerly smoked": 1,
-    "never smoked": 2,
-    "smokes": 3
+    "Formerly smoked": 1,
+    "Never smoked": 2,
+    "Smokes": 3
 }
 
 gender_encoded = gender_map[gender]
