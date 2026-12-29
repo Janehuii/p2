@@ -371,9 +371,9 @@ with st.container(border=True, key="patient_info"):
         smoking_status = st.selectbox(
             "Smoking Status",
             [
-                "never smoked",
-                "formerly smoked",
-                "smokes",
+                "Never smoked",
+                "Formerly smoked",
+                "Smokes",
                 "Unknown"
             ]
         )
@@ -409,9 +409,9 @@ residence_map = {
 
 smoking_status_map = {
     "Unknown": 0,
-    "Formerly smoked": 1,
-    "Never smoked": 2,
-    "Smokes": 3
+    "formerly smoked": 1,
+    "never smoked": 2,
+    "smokes": 3
 }
 
 gender_encoded = gender_map[gender]
