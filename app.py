@@ -40,12 +40,26 @@ components.html("""
 # ==========================================
 # 3. CUSTOM CSS
 # ==========================================
+
+
+st.markdown("""
+<style>
+#MainMenu {
+    visibility: hidden;
+}
+
 header[data-testid="stHeader"] {
     display: none !important;
 }
 
-st.markdown("""
-<style>
+footer {
+    display: none !important;
+}
+
+.stAppDeployButton {
+    display: none !important;
+}
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 
 .stApp {
