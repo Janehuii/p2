@@ -144,8 +144,8 @@ footer {
 .stRadio [data-testid="stWidgetLabel"] p,
 .stSlider [data-testid="stWidgetLabel"] p {
 
-    font-size: 22px !important;
-    font-weight: 800 !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
     color: #102b4e !important;
     font-family: 'DM Sans', sans-serif !important;
 }
