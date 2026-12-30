@@ -37,13 +37,6 @@ components.html("""
 <script>
   const audio = document.getElementById('bgmusic');
   audio.volume = 0.15;
-
-  // Fallback: start playing as soon as the user clicks anywhere on the page
-  document.addEventListener('click', () => {
-    if (audio.paused) {
-      audio.play();
-    }
-  }, { once: true });
 </script>
 
 # ==========================================
