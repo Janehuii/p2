@@ -29,7 +29,7 @@ def load_model():
 model = load_model()
 components.html("""
 <audio id="bgmusic" autoplay loop>
-    <source src="https://cs1.mp3.pm/download/191549805/RlZYcy9kc2FWWWZsQnUyUmNMRFN6Q0IyTGlsallGTmlqNXNKemNDUHhVWDNZRWcyS1BibUZjQXRqVWNrN2pmV1BwYkUxVmsvSGdCUldoMjJGdWNCemtnTkExVHZqL2tqaTlhbFQvMy9aaU1ndjFQZytkdkNrTFdZUWlDR2E0MW8/Shin_Giwon_Piano_-_Viva_La_Vida_(mp3.pm).mp3" type="audio/mpeg">
+    <source src="https://cs1.mp3.pm/download/191549805/b0dMUG9pVElja0RBZTNZTkV4aENKNlVSbVg1NW9CVC9VTWlZVm8weXdBQS9zVkxIWGViaU1PSzdqLzBpNFZvbnVWUFJPWFF6Z0xhR3JGZjF4VnJkeGFOcGVpd0lOSklLYVRaNG5zODJteTh5QTUyNVZrZmJ3UVA3bXNTUW0yYUk/Shin_Giwon_Piano_-_Viva_La_Vida_(mp3.pm).mp3" type="audio/mpeg">
 </audio>
 
 <script>
