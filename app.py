@@ -566,7 +566,7 @@ if predict_button:
 
 st.markdown("""
 <div class="footer">
-    StrokeGuardian · Machine Learning Healthcare Project<br>
+    StrokeGuardian <br>
     Designed for educational and research purposes. @Qian Hui 2025
 </div>
 """, unsafe_allow_html=True)
