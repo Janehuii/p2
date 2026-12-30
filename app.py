@@ -28,17 +28,20 @@ def load_model():
 
 model = load_model()
 components.html("""
-<div>
-  <audio id="bgmusic" autoplay loop>
-    <source src="https://mp3.pm" type="audio/mpeg">
-  </audio>
-</div>
+<audio id="bgmusic" autoplay loop>
+    <source src="https://cs1.mp3.pm/download/191549805/RlZYcy9kc2FWWWZsQnUyUmNMRFN6Q0IyTGlsallGTmlqNXNKemNDUHhVWDNZRWcyS1BibUZjQXRqVWNrN2pmV1BwYkUxVmsvSGdCUldoMjJGdWNCemtnTkExVHZqL2tqaTlhbFQvMy9aaU1ndjFQZytkdkNrTFdZUWlDR2E0MW8/Shin_Giwon_Piano_-_Viva_La_Vida_(mp3.pm).mp3" type="audio/mpeg">
+</audio>
 
 <script>
-  const audio = document.getElementById('bgmusic');
-  audio.volume = 0.15;
-</script>
+    const audio = document.getElementById("bgmusic");
 
+    audio.volume = 0.15;
+
+    audio.play().catch(function(error) {
+        console.log("Autoplay blocked:", error);
+    });
+</script>
+""", height=0)
 # ==========================================
 # 3. CUSTOM CSS
 # ==========================================
