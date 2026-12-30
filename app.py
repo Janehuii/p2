@@ -28,13 +28,38 @@ def load_model():
 
 model = load_model()
 components.html("""
-<audio id = "bgmusic" autoplay loop>
-    <source src="https://cs1.mp3.pm/download/191549805/RlZYcy9kc2FWWWZsQnUyUmNMRFN6Q0IyTGlsallGTmlqNXNKemNDUHhVWDNZRWcyS1BibUZjQXRqVWNrN2pmV1BwYkUxVmsvSGdCUldoMjJGdWNCemtnTkExVHZqL2tqaTlhbFQvMy9aaU1ndjFQZytkdkNrTFdZUWlDR2E0MW8/Shin_Giwon_Piano_-_Viva_La_Vida_(mp3.pm).mp3"
-    type="audio/mpeg">
-</audio>  
+<div style="text-align:center;">
+    <audio id="bgmusic" loop>
+        <source src="https://cs1.mp3.pm/download/191549805/RlZYcy9kc2FWWWZsQnUyUmNMRFN6Q0IyTGlsallGTmlqNXNKemNDUHhVWDNZRWcyS1BibUZjQXRqVWNrN2pmV1BwYkUxVmsvSGdCUldoMjJGdWNCemtnTkExVHZqL2tqaTlhbFQvMy9aaU1ndjFQZytkdkNrTFdZUWlDR2E0MW8/Shin_Giwon_Piano_-_Viva_La_Vida_(mp3.pm).mp3"
+        type="audio/mpeg">
+    </audio>
+
+    <button onclick="toggleMusic()" id="musicBtn"
+    style="background:#D4AF37;color:#172033;
+    border:none;padding:10px 22px;border-radius:25px;
+    font-weight:bold;cursor:pointer;">
+        ▶ Play Music
+    </button>
+</div>
+
 <script>
-    const audio = document.getElementById("bgmusic");
-    audio.volume = 0.2;
+const audio = document.getElementById("bgmusic");
+audio.volume = 0.15;
+
+function toggleMusic() {
+    const btn = document.getElementById("musicBtn");
+
+    if (audio.paused) {
+        audio.play().then(() => {
+            btn.innerHTML = "⏸ Pause Music";
+        }).catch(error => {
+            btn.innerHTML = "Unable to play music";
+        });
+    } else {
+        audio.pause();
+        btn.innerHTML = "▶ Play Music";
+    }
+}
 </script>
 """, height=0)
 # ==========================================
