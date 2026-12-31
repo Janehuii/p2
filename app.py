@@ -35,7 +35,7 @@ components.html("""
 <script>
     const audio = document.getElementById("bgmusic");
 
-    audio.volume = 0.15;
+    audio.volume = 0.25;
 
     audio.play().catch(function(error) {
         console.log("Autoplay blocked:", error);
